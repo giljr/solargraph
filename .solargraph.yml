@@ -1,0 +1,92 @@
+# Advanced Solargraph configuration for Rails + RSpec + Minitest + Capybara + FactoryBot + Devise
+
+# -------------------------------------------------------------------
+# 1. REQUIRE: Load framework components for type inference
+# -------------------------------------------------------------------
+require:
+  - active_record
+  - active_support
+  - action_controller
+  - action_view
+  - action_mailer
+  - action_cable/engine
+  - action_job
+
+  # RSpec
+  - rspec/core
+  - rspec/expectations
+  - rspec/mocks
+  - rspec/rails
+
+  # Minitest ✅
+  - minitest/autorun
+  - minitest/spec
+  - minitest/mock
+
+  # Capybara (RSpec + Minitest compat)
+  - capybara
+  - capybara/rspec
+
+  # FactoryBot
+  - factory_bot_rails
+
+  # Devise
+  - devise
+  - devise/test/helpers
+  - warden/test/helpers
+
+# -------------------------------------------------------------------
+# 2. PLUGINS
+# -------------------------------------------------------------------
+plugins: []
+
+# -------------------------------------------------------------------
+# 3. PATHS: What Solargraph should index
+# -------------------------------------------------------------------
+include:
+  - "app/**/*.rb"
+  - "app/**/*.erb"
+  - "app/**/*.haml"
+  - "app/**/*.slim"
+
+  # Rails concerns and custom dirs
+  - "app/models/concerns/**/*.rb"
+  - "app/controllers/concerns/**/*.rb"
+  - "lib/**/*.rb"
+
+  # Tests (RSpec + Minitest) ✅
+  - "spec/**/*.rb"
+  - "test/**/*.rb"
+
+  # Rake tasks
+  - "lib/tasks/**/*.rake"
+
+# -------------------------------------------------------------------
+# 4. EXCLUDE: What Solargraph should ignore
+# -------------------------------------------------------------------
+exclude:
+  - "tmp/**/*"
+  - "vendor/**/*"
+  - "public/assets/**/*"
+  - "node_modules/**/*"
+  - "log/**/*"
+
+# ⚠️ REMOVIDO:
+# - "spec/**/*_spec.rb"
+# (senão o Solargraph não indexa seus testes)
+
+# -------------------------------------------------------------------
+# 5. SETTINGS
+# -------------------------------------------------------------------
+bundle: true
+max_files: 5000
+
+completion: true
+diagnostics: true
+formatting: true
+
+hover: true
+symbols: true
+definitions: true
+references: true
+rename: true
